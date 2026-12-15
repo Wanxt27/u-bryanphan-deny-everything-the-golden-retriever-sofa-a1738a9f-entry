@@ -149,7 +149,7 @@ function puff(cx: number, cy: number, r: number, outline = true): void {
   for (const [x, y] of lobes) circ(x, y, r * rr(0.42, 0.58), FLUFF);
   circ(cx, cy, r * 0.62, FLUFF);
   if (outline) {
-    for (const [x, y] of lobes) ellipseOutline(x, y, r * 0.5, r * 0.5, 1.8, FLUFF_O, 0.32, 0, Math.PI * 1.05, Math.PI * 1.95);
+    for (const [x, y] of lobes) ellipseOutline(x, y, r * 0.5, r * 0.5, 1.8, FLUFF_O, 0.22, 0, Math.PI * 1.05, Math.PI * 1.95);
   }
   // a few fibre strokes
   for (let i = 0; i < 2; i++) {
@@ -282,12 +282,11 @@ for (const s of [-1, 1]) {
 }
 // front legs planted straight down, paws on the burst seam
 for (const s of [-1, 1]) {
-  const leg: Pt[] = [
-    ...bez([512 + s * 60 - 30, 552], [512 + s * 62 - 34, 620], [512 + s * 64 - 32, 680], [512 + s * 64 - 30, 720], 20),
-    ...bez([512 + s * 64 + 30, 720], [512 + s * 64 + 32, 660], [512 + s * 62 + 34, 600], [512 + s * 60 + 30, 552], 20),
-  ];
-  poly(leg, GOLD);
-  stroke(leg, 5, INK, 0.4, true);
+  const legL = bez([512 + s * 62 - 27, 548], [512 + s * 64 - 31, 620], [512 + s * 64 - 29, 682], [512 + s * 64 - 27, 722], 20);
+  const legR = bez([512 + s * 64 + 27, 722], [512 + s * 64 + 29, 660], [512 + s * 64 + 31, 600], [512 + s * 62 + 27, 548], 20);
+  poly([...legL, ...legR], GOLD);
+  stroke(legL, 5, INK, 0.45);
+  stroke(legR, 5, INK, 0.45);
 }
 // fur strokes on body
 for (let i = 0; i < 26; i++) {
@@ -375,15 +374,16 @@ puff(300, 752, 52); puff(724, 752, 52);
 }
 // hind paws poking out of the drift, toes up
 for (const s of [-1, 1]) {
-  ellipse(512 + s * 238, 756, 56, 36, CREAM, 1, s * 0.3);
-  for (let i = -1; i <= 1; i++) line(512 + s * 238 + i * 24, 734, 512 + s * 238 + i * 27, 760, 5, GOLD_XD, 0.85);
-  ellipseOutline(512 + s * 238, 756, 56, 36, 5, INK, 0.55, s * 0.3);
+  ellipse(512 + s * 226, 750, 48, 31, CREAM, 1, s * 0.3);
+  for (let i = -1; i <= 1; i++) line(512 + s * 226 + i * 21, 731, 512 + s * 226 + i * 24, 754, 5, GOLD_XD, 0.85);
+  ellipseOutline(512 + s * 226, 750, 48, 31, 5, INK, 0.55, s * 0.3);
 }
 // re-plant front paws on top of the mound, right on the burst seam
 for (const s of [-1, 1]) {
-  ellipse(512 + s * 64, 724, 47, 30, CREAM);
-  for (let i = -1; i <= 1; i++) line(512 + s * 64 + i * 22, 705, 512 + s * 64 + i * 24, 730, 5, GOLD_XD, 0.85);
-  ellipseOutline(512 + s * 64, 724, 47, 30, 5, INK, 0.55);
+  ellipse(512 + s * 64, 722, 43, 28, CREAM);
+  for (let i = -1; i <= 1; i++) circ(512 + s * 64 + i * 24, 700, 13, CREAM);
+  for (let i = -1; i <= 1; i++) line(512 + s * 64 + i * 22, 704, 512 + s * 64 + i * 24, 728, 5, GOLD_XD, 0.85);
+  ellipseOutline(512 + s * 64, 722, 43, 28, 5, INK, 0.55, 0, Math.PI * 0.05, Math.PI * 0.95);
 }
 // ripped seam stitches peeking between the front paws
 for (let i = 0; i < 4; i++) line(478 + i * 22, 764 + (i % 2) * 8, 494 + i * 22, 756 + (i % 2) * 8, 5, TEAL_XD, 0.8);
