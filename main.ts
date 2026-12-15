@@ -149,10 +149,10 @@ function puff(cx: number, cy: number, r: number, outline = true): void {
   for (const [x, y] of lobes) circ(x, y, r * rr(0.42, 0.58), FLUFF);
   circ(cx, cy, r * 0.62, FLUFF);
   if (outline) {
-    for (const [x, y] of lobes) ellipseOutline(x, y, r * 0.5, r * 0.5, 2.2, FLUFF_O, 0.55, 0, Math.PI * 0.9, Math.PI * 2.1);
+    for (const [x, y] of lobes) ellipseOutline(x, y, r * 0.5, r * 0.5, 1.8, FLUFF_O, 0.32, 0, Math.PI * 1.05, Math.PI * 1.95);
   }
   // a few fibre strokes
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 2; i++) {
     const x = cx + rr(-r * 0.5, r * 0.5), y = cy + rr(-r * 0.3, r * 0.3);
     stroke(bez([x, y], [x + r * 0.2, y - r * 0.18], [x + r * 0.4, y + r * 0.1], [x + r * 0.55, y - r * 0.05], 12), 2, FLUFF_O, 0.6);
   }
@@ -187,13 +187,15 @@ ellipseOutline(512, 905, 430, 105, 6, C("#9c3d2c"));
 
 // floor lamp, shade knocked askew
 {
-  line(905, 640, 905, 300, 10, C("#6b4a2f"));
-  ellipse(905, 648, 52, 14, C("#6b4a2f"));
-  const shade: Pt[] = [[852, 300], [928, 258], [972, 340], [884, 372]];
+  line(908, 640, 908, 352, 10, C("#6b4a2f"));
+  ellipse(908, 648, 52, 14, C("#6b4a2f"));
+  // shade knocked sideways: a trapezoid tipped toward the sofa
+  const shade: Pt[] = [[862, 268], [946, 246], [978, 344], [884, 362]];
   poly(shade, C("#f2b950"));
-  poly([[884, 372], [972, 340], [958, 356], [896, 384]], C("#d99a35"));
+  poly([[884, 362], [978, 344], [966, 362], [896, 378]], C("#d99a35"));
   stroke(shade, 5, INK, 0.8, true);
-  circ(918, 330, 15, C("#fff3c4"));
+  line(884, 362, 978, 344, 5, INK, 0.8);
+  circ(930, 356, 14, C("#fff3c4"));
 }
 
 // ---------- sofa ----------
@@ -209,7 +211,7 @@ ellipseOutline(512, 348 + 40, 384, 40, 5, TEAL_L, 0.7, 0, Math.PI, Math.PI * 2);
 // arms
 for (const ax of [62, 786]) {
   rrect(ax, 470, 176, 300, 58, TEAL);
-  rrect(ax, 470, 176, 96, 58, TEAL_L, 0.55);
+  ellipse(ax + 88, 512, 76, 34, TEAL_L, 0.5);
   poly([[ax, 700], [ax + 176, 700], [ax + 176, 770], [ax, 770]], TEAL_D, 0.6);
   stroke([[ax + 6, 528], [ax + 6, 760]], 5, TEAL_XD, 0.7);
 }
@@ -234,12 +236,12 @@ for (const cx0 of [168, 662]) {
   poly(hole, C("#123b37"));
   // flaps of torn teal fabric pointing outward
   const flaps: Pt[][] = [
-    [[330, 612], [238, 566], [318, 656]],
-    [[694, 612], [788, 562], [706, 658]],
-    [[392, 694], [322, 758], [452, 712]],
-    [[632, 694], [704, 756], [574, 712]],
-    [[300, 648], [214, 648], [306, 690]],
-    [[724, 648], [812, 644], [718, 692]],
+    [[336, 606], [212, 540], [322, 662]],
+    [[688, 606], [814, 536], [702, 662]],
+    [[386, 700], [300, 786], [458, 716]],
+    [[638, 700], [726, 784], [566, 716]],
+    [[306, 640], [188, 626], [300, 700]],
+    [[718, 640], [838, 622], [724, 700]],
   ];
   for (const f of flaps) { poly(f, TEAL); stroke(f, 5, TEAL_XD, 0.9, true); }
   // burst seam stitching, ripped open
@@ -250,10 +252,14 @@ for (const cx0 of [168, 662]) {
 }
 
 // ---------- the dog (dead centre, sitting IN the evidence) ----------
-// tail curling out to the right, tip in the fluff
-stroke(bez([640, 660], [770, 700], [820, 640], [792, 566], 40), 52, GOLD_D);
-stroke(bez([640, 660], [770, 700], [820, 640], [792, 566], 40), 40, GOLD);
-stroke(bez([700, 682], [780, 668], [812, 620], [792, 566], 30), 16, CREAM, 0.9);
+// tail thumping happily against the right cushion, cream plume tip up
+stroke(bez([648, 648], [772, 676], [842, 612], [826, 520], 40), 54, GOLD_D);
+stroke(bez([648, 648], [772, 676], [842, 612], [826, 520], 40), 42, GOLD);
+stroke(bez([742, 660], [828, 624], [842, 566], [826, 520], 30), 18, CREAM, 0.95);
+for (const t of [0.25, 0.45, 0.65]) {
+  const x = 700 + t * 150, y = 664 - t * 120;
+  stroke(bez([x, y], [x + 16, y - 8], [x + 26, y + 4], [x + 38, y - 4], 10), 4, GOLD_XD, 0.55);
+}
 // body: proud upright pear
 ellipse(512, 572, 178, 196, GOLD);
 ellipse(512, 572, 178, 196, GOLD_D, 0.0);
@@ -271,18 +277,17 @@ ellipse(512, 592, 118, 168, CREAM); // chest
 }
 // hind legs splayed, paws up in the fluff
 for (const s of [-1, 1]) {
-  ellipse(512 + s * 168, 700, 86, 62, GOLD, 1, s * 0.5);
-  ellipse(512 + s * 196, 738, 62, 40, CREAM, 1, s * 0.25);
-  for (let i = -1; i <= 1; i++) line(512 + s * 196 + i * 26, 716, 512 + s * 196 + i * 30, 742, 5, GOLD_XD, 0.8);
-  ellipseOutline(512 + s * 196, 738, 62, 40, 5, INK, 0.55, s * 0.25);
+  ellipse(512 + s * 172, 692, 88, 64, GOLD, 1, s * 0.5);
+  ellipseOutline(512 + s * 172, 692, 88, 64, 5, INK, 0.4, s * 0.5, s > 0 ? -0.6 : Math.PI - 0.9, s > 0 ? 1.1 : Math.PI + 0.8);
 }
 // front legs planted straight down, paws on the burst seam
 for (const s of [-1, 1]) {
-  poly([[512 + s * 58 - 34, 560], [512 + s * 58 + 34, 560], [512 + s * 66 + 36, 724], [512 + s * 66 - 36, 724]], GOLD);
-  ellipse(512 + s * 66, 732, 52, 34, CREAM);
-  for (let i = -1; i <= 1; i++) line(512 + s * 66 + i * 24, 712, 512 + s * 66 + i * 26, 738, 5, GOLD_XD, 0.85);
-  line(512 + s * 58 - 34, 570, 512 + s * 66 - 36, 720, 5, INK, 0.45);
-  line(512 + s * 58 + 34, 570, 512 + s * 66 + 36, 720, 5, INK, 0.45);
+  const leg: Pt[] = [
+    ...bez([512 + s * 60 - 30, 552], [512 + s * 62 - 34, 620], [512 + s * 64 - 32, 680], [512 + s * 64 - 30, 720], 20),
+    ...bez([512 + s * 64 + 30, 720], [512 + s * 64 + 32, 660], [512 + s * 62 + 34, 600], [512 + s * 60 + 30, 552], 20),
+  ];
+  poly(leg, GOLD);
+  stroke(leg, 5, INK, 0.4, true);
 }
 // fur strokes on body
 for (let i = 0; i < 26; i++) {
@@ -327,19 +332,26 @@ stroke(bez([584, 432], [606, 452], [620, 446], [632, 462], 12), 4, FLUFF_O, 0.9)
 for (const s of [-1, 1]) {
   const ex = 512 + s * 66, ey = 330;
   ellipse(ex, ey, 30, 26, C("#ffffff"));
-  circ(ex - 11, ey + 3, 14, C("#4a2f1d")); // iris shifted left
-  circ(ex - 11, ey + 3, 7, C("#191410"));
-  circ(ex - 15, ey - 2, 4, C("#ffffff"));
+  circ(ex - 14, ey + 3, 14, C("#4a2f1d")); // iris shifted left, away from the evidence
+  circ(ex - 14, ey + 3, 7, C("#191410"));
+  circ(ex - 18, ey - 2, 4, C("#ffffff"));
   // heavy upper lid = unbothered
   poly([[ex - 32, ey - 26], [ex + 32, ey - 26], [ex + 30, ey - 4], [ex - 30, ey - 10]], GOLD);
   stroke(bez([ex - 31, ey - 9], [ex - 10, ey - 2], [ex + 14, ey - 2], [ex + 31, ey - 5], 20), 7, INK, 0.95);
   stroke(bez([ex - 26, ey + 20], [ex, ey + 27], [ex + 26, ey + 20], [ex + 28, ey + 14], 16), 4, INK, 0.5);
-  // raised innocent brows, high and arched
-  stroke(bez([ex - 36, ey - 58], [ex - 14, ey - 76], [ex + 18, ey - 76], [ex + 38, ey - 56], 24), 9, GOLD_XD, 0.95);
+  // raised innocent brows, high, flat and unbothered
+  stroke(bez([ex - 38, ey - 64], [ex - 14, ey - 78], [ex + 18, ey - 78], [ex + 40, ey - 66], 24), 8, GOLD_XD, 0.95);
 }
 // cheek blush of pure innocence
 ellipse(408, 398, 26, 15, C("#f2a65a"), 0.55);
 ellipse(616, 398, 26, 15, C("#f2a65a"), 0.55);
+
+// red collar with a round tag: a good boy, allegedly
+stroke(bez([404, 452], [452, 496], [572, 496], [620, 452], 36), 26, C("#c0392b"));
+stroke(bez([404, 452], [452, 496], [572, 496], [620, 452], 36), 26, INK, 0.18);
+circ(512, 502, 19, C("#f7c948"));
+ellipseOutline(512, 502, 19, 19, 4, C("#b8860b"), 0.9);
+circ(512, 502, 6, C("#b8860b"), 0.8);
 
 // fluff wig perched on top of the head, slightly askew
 puff(560, 196, 54);
@@ -352,12 +364,29 @@ puff(356, 700, 74); puff(668, 700, 74);
 puff(430, 742, 66); puff(594, 742, 66);
 puff(512, 762, 72);
 puff(300, 752, 52); puff(724, 752, 52);
-// re-plant front paws on top of the mound
-for (const s of [-1, 1]) {
-  ellipse(512 + s * 66, 726, 50, 32, CREAM);
-  for (let i = -1; i <= 1; i++) line(512 + s * 66 + i * 24, 706, 512 + s * 66 + i * 26, 732, 5, GOLD_XD, 0.85);
-  ellipseOutline(512 + s * 66, 726, 50, 32, 5, INK, 0.55);
+// torn cushion cover draped over the sofa front, burst seam and all
+{
+  const cover: Pt[] = [[252, 716], [330, 700], [356, 792], [322, 838], [286, 800], [258, 842], [238, 786]];
+  poly(cover, TEAL);
+  poly([[252, 716], [330, 700], [340, 748], [258, 760]], TEAL_L, 0.7);
+  stroke(cover, 5, TEAL_XD, 0.95, true);
+  for (let i = 0; i < 5; i++) line(262 + i * 4, 736 + i * 20, 282 + i * 4, 730 + i * 20, 5, C("#f6e3c2"), 0.95);
+  puff(300, 716, 30, false);
 }
+// hind paws poking out of the drift, toes up
+for (const s of [-1, 1]) {
+  ellipse(512 + s * 238, 756, 56, 36, CREAM, 1, s * 0.3);
+  for (let i = -1; i <= 1; i++) line(512 + s * 238 + i * 24, 734, 512 + s * 238 + i * 27, 760, 5, GOLD_XD, 0.85);
+  ellipseOutline(512 + s * 238, 756, 56, 36, 5, INK, 0.55, s * 0.3);
+}
+// re-plant front paws on top of the mound, right on the burst seam
+for (const s of [-1, 1]) {
+  ellipse(512 + s * 64, 724, 47, 30, CREAM);
+  for (let i = -1; i <= 1; i++) line(512 + s * 64 + i * 22, 705, 512 + s * 64 + i * 24, 730, 5, GOLD_XD, 0.85);
+  ellipseOutline(512 + s * 64, 724, 47, 30, 5, INK, 0.55);
+}
+// ripped seam stitches peeking between the front paws
+for (let i = 0; i < 4; i++) line(478 + i * 22, 764 + (i % 2) * 8, 494 + i * 22, 756 + (i % 2) * 8, 5, TEAL_XD, 0.8);
 // drifts on the intact cushions and arms
 puff(238, 612, 44); puff(792, 606, 48); puff(150, 486, 40); puff(872, 480, 42);
 puff(196, 668, 36); puff(836, 664, 36);
